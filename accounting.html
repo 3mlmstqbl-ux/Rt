@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مهام المحاسبة | منصة التدريب المهني</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+  }
+  th, td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: right;
+  }
+  th {
+    background-color: #f2f2f2;
+  }
+  .task-status {
+    font-weight: bold;
+  }
+  .status-pending {
+    color: orange;
+  }
+  .status-completed {
+    color: green;
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>مهام المحاسبة</h1>
+  <div id="datetime"></div>
+</header>
+<main>
+  <section id="accountingTasks">
+    <h2>قائمة المهام المحاسبية</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>المهمة</th>
+          <th>الوصف</th>
+          <th>XP</th>
+          <th>الحالة</th>
+          <th>إجراء</th>
+        </tr>
+      </thead>
+      <tbody id="tasksTableBody">
+        <!-- Tasks will be loaded here by JavaScript -->
+      </tbody>
+    </table>
+  </section>
+  <section>
+    <button onclick="location.href=\'index.html\'">العودة للوحة الرئيسية</button>
+  </section>
+</main>
+<script src="script.js"></script>
+<script>
+  const accountingTasks = [
+    { id: 'task1', title: 'تسجيل 5 عمليات بيع', description: 'أنشئ قيود يومية لمبيعات الأسبوع الأول', xp: 20, status: 'pending' },
+    { id: 'task2', title: 'مطابقة كشف البنك', description: 'قارن بين العمليات البنكية والسجل المحاسبي', xp: 25, status: 'pending' },
+    { id: 'task3', title: 'إعداد قائمة دخل شهرية', description: 'اجمع الإيرادات والمصروفات واحسب الربح', xp: 30, status: 'pending' },
+    { id: 'task4', title: 'تحليل تكلفة البضاعة المباعة', description: 'احسب COGS بناءً على المخزون والمبيعات', xp: 25, status: 'pending' },
+    { id: 'task5', title: 'إنشاء دفتر الأستاذ', description: 'صنّف الحسابات حسب النوع (أصول، خصوم…)', xp: 20, status: 'pending' },
+    { id: 'task6', title: 'إعداد ميزانية تقديرية', description: 'خطط لمصاريف الشهر القادم بناءً على الأداء', xp: 30, status: 'pending' },
+    { id: 'task7', title: 'تسجيل مصروفات تسويقية', description: 'قيّد حملة سناب شات كمصروف تسويقي', xp: 15, status: 'pending' },
+    { id: 'task8', title: 'إعداد تقرير مالي مبسط', description: 'اكتب تقرير من صفحة واحدة عن أداء المتجر', xp: 35, status: 'pending' }
+  ];
+
+  function renderAccountingTasks() {
+    const tasksTableBody = document.getElementById('tasksTableBody');
+    tasksTableBody.innerHTML = '';
+    accountingTasks.forEach(task => {
+      const row = tasksTableBody.insertRow();
+      row.innerHTML = `
+        <td>${task.title}</td>
+        <td>${task.description}</td>
+        <td>${task.xp}</td>
+        <td class="task-status status-${task.status}">${task.status === 'pending' ? 'معلقة' : 'مكتملة'}</td>
+        <td>
+          <button onclick="completeAccountingTask('${task.id}', ${task.xp})" ${task.status === 'completed' ? 'disabled' : ''}>
+            ${task.status === 'completed' ? 'تم التنفيذ' : 'تنفيذ'}
+          </button>
+        </td>
+      `;
+    });
+  }
+
+  function completeAccountingTask(taskId, xp) {
+    const taskIndex = accountingTasks.findIndex(task => task.id === taskId);
+    if (taskIndex !== -1 && accountingTasks[taskIndex].status === 'pending') {
+      accountingTasks[taskIndex].status = 'completed';
+      data.xp += xp; // Add XP to global data
+      updateDashboard(); // Update dashboard on index.html (if loaded)
+      saveData(); // Save updated data to localStorage
+      renderAccountingTasks(); // Re-render tasks on this page
+    }
+  }
+
+  // Initial render when page loads
+  renderAccountingTasks();
+  updateDateTime(); // Update date and time on this page
+</script>
+</body>
+</html>
+
